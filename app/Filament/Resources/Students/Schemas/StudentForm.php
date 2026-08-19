@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Filament\Resources\Students\Schemas;
+
+use App\Filament\Resources\Helpers\FormHelper;
+use Filament\Schemas\Components\Group;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+
+class StudentForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->columns(null)
+            ->components([
+                Section::make('Detalhes Pessoais')
+                    ->schema([
+                        FormHelper::inputImageUpload(),
+                        FormHelper::inputGender()
+                            ->extraAttributes([
+                                'class' => 'flex flex-row items-center justify-center text-center',
+                            ])->extraFieldWrapperAttributes([
+                                // 'class' => 'flex flex-col items-center justify-center text-center w-full' // centraliza a label
+                                'class' => 'items-center justify-center text-center w-full' // A label fica na esquerda e o input centralizado
+                            ]),
+                        Group::make([
+                            FormHelper::inputName(),
+                            FormHelper::inputCpf(),
+                            FormHelper::inputDate('birth', 'Data de Nascimento'),
+                            FormHelper::inputPhone(),
+                        ])->columns(2),
+                    ]),
+                Section::make('Informações de Acesso')
+                    ->schema([
+                        Group::make([
+                            FormHelper::inputEmail(),
+                            FormHelper::inputsActive(),
+                        ])->columns(2),
+
+                    ]),
+                FormHelper::inputPasswordEmail(),
+            ]);
+    }
+}
