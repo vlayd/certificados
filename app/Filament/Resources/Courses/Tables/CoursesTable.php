@@ -2,10 +2,9 @@
 
 namespace App\Filament\Resources\Courses\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
+use App\Enums\StatusCourse;
+use App\Filament\Resources\Helpers\TableHelper;
+use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -15,56 +14,22 @@ class CoursesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('photo')
-                    ->searchable(),
-                TextColumn::make('start_date')
-                    ->date()
-                    ->sortable(),
-                TextColumn::make('last_date')
-                    ->date()
-                    ->sortable(),
-                TextColumn::make('teacher')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('location')
-                    ->searchable(),
-                TextColumn::make('duration')
-                    ->searchable(),
-                TextColumn::make('active')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('status')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('diploma')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('deleted_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                TableHelper::columnImage(),
+                TableHelper::columnName(),
+                TableHelper::columnDefault('teacher.name', 'Professor', true),
+                TableHelper::columnDate('start_date', 'Início'),
+                TableHelper::columnDate('last_date', 'Término'),
+                TableHelper::columnActiveToggle('active', 'Ativo'),
+                SelectColumn::make('status')->options(StatusCourse::class)->alignCenter(),
             ])
             ->filters([
                 //
             ])
-            ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
-            ])
+            ->recordActions(TableHelper::recordActions())
             ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
+                // BulkActionGroup::make([
+                //     DeleteBulkAction::make(),
+                // ]),
             ]);
     }
 }

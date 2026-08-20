@@ -90,4 +90,9 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         // return  Storage::url('storage/images/no-foto2.png');
         return asset('images/no-foto2.png');
     }
+
+    public function courses()
+    {
+        return $this->hasMany(Course::class, 'professor_id');
+    }
 }

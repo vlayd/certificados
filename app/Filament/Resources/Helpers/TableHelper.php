@@ -223,11 +223,10 @@ class TableHelper
             });
     }
 
-    public static function columnActiveToggle($make = 'active')
+    public static function columnActiveToggle($make = 'active', $label = 'Usuário')
     {
         return ToggleColumn::make($make)
-            ->label('Usuário')
-            // ->visible($permission)
+            ->label($label)
             ->alignCenter();
     }
 

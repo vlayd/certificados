@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Students\Tables;
 
 use App\Filament\Resources\Helpers\TableHelper;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 

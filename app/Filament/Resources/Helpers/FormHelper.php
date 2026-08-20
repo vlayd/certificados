@@ -27,16 +27,19 @@ use Illuminate\Support\Facades\Validator;
 
 class FormHelper
 {
-    public static function inputImageUpload($make = "photo")
+    public static function inputImageUpload($make = "photo", $default = 'no-foto2.png', $width = '400', $label = 'Foto', $height = '350')
     {
         return FileUpload::make($make)
-            ->imagePreviewHeight('350')
-            ->default('storage/images/no-foto2.png')
+            ->imagePreviewHeight($height)
+            ->default("storage/images/$default")
             ->disk('public')
             ->directory('users')
             ->image()
-            ->extraAttributes(['class' => 'w-1/6 mx-auto'])
-            ->label('Foto');
+            ->extraAttributes([
+                'class' => "mx-auto",
+                'style' => "max-width: $width px; width: 100%;"
+                ])
+            ->label($label);
     }
 
     public static function inputGender($make = "gender")
@@ -374,5 +377,18 @@ class FormHelper
         return TextInput::make($make)
             ->label($label)
             ->type('date');
+    }
+
+    public static function inputSelectTeachers()
+    {
+        return Select::make('teacher_id')
+            ->label('Instrutor')
+            ->searchable()
+            ->preload()
+            ->relationship(
+                name: 'teacher',
+                titleAttribute: 'name',
+                modifyQueryUsing: fn($query) => $query->where('type', 2)
+            );
     }
 }

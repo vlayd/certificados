@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Students\Schemas;
 
 use App\Filament\Resources\Helpers\FormHelper;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -16,15 +17,18 @@ class StudentForm
             ->components([
                 Section::make('Detalhes Pessoais')
                     ->schema([
-                        FormHelper::inputImageUpload(),
-                        FormHelper::inputGender()
-                            ->extraAttributes([
-                                'class' => 'flex flex-row items-center justify-center text-center',
-                            ])->extraFieldWrapperAttributes([
-                                // 'class' => 'flex flex-col items-center justify-center text-center w-full' // centraliza a label
-                                'class' => 'items-center justify-center text-center w-full' // A label fica na esquerda e o input centralizado
+                        Grid::make(12)
+                            ->schema([
+                                FormHelper::inputImageUpload(default: 'no-foto2.png', width: '400')->columnSpan(4)->columnStart(5),
                             ]),
                         Group::make([
+                            FormHelper::inputGender()
+                                ->extraAttributes([
+                                    'class' => 'flex flex-row items-center justify-center text-center',
+                                ])->extraFieldWrapperAttributes([
+                                    // 'class' => 'flex flex-col items-center justify-center text-center w-full' // centraliza a label
+                                    'class' => 'items-center justify-center text-center w-full' // A label fica na esquerda e o input centralizado
+                                ])->columnSpan(2),
                             FormHelper::inputName(),
                             FormHelper::inputCpf(),
                             FormHelper::inputDate('birth', 'Data de Nascimento'),

@@ -2,34 +2,38 @@
 
 namespace App\Filament\Resources\Courses\Schemas;
 
+use App\Enums\StatusCourse;
+use App\Filament\Resources\Helpers\FormHelper;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Group;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Tables\Columns\SelectColumn;
 
 class CourseForm
 {
     public static function configure(Schema $schema): Schema
     {
         return $schema
+            ->columns(null)
             ->components([
-                TextInput::make('name')
-                    ->required(),
-                Textarea::make('description')
-                    ->columnSpanFull(),
-                TextInput::make('photo'),
-                DatePicker::make('start_date'),
-                DatePicker::make('last_date'),
-                TextInput::make('teacher')
-                    ->numeric(),
-                TextInput::make('location'),
-                TextInput::make('duration'),
-                TextInput::make('active')
-                    ->numeric(),
-                TextInput::make('status')
-                    ->numeric(),
-                TextInput::make('diploma')
-                    ->numeric(),
+                Section::make('Informações')
+                    ->schema([
+                        Group::make([
+                            FormHelper::inputImageUpload(default: 'no-image.jpg'),
+                            FormHelper::inputImageUpload(default: 'no-image.jpg', label: 'Diploma'),
+                            FormHelper::inputName(),
+                            FormHelper::inputSelectTeachers(),
+                            FormHelper::inputDescription()->columnSpan(2),
+                            DatePicker::make('start_date')->label('Data de Início'),
+                            DatePicker::make('last_date')->label('Data de Término'),
+                            FormHelper::inputDefault('location', 'local'),
+                            FormHelper::inputDefault('duration', 'Duração')->placeholder('Quantidade de horas do curso'),
+                            FormHelper::inputsActive(),
+                            Select::make('status')->options(StatusCourse::class),
+                        ])->columns(2),
+                    ])
             ]);
     }
 }
