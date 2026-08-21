@@ -9,6 +9,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Set;
 use App\Enums\BrazilianState;
 use App\Enums\Gender;
+use App\Enums\Municipios;
 use App\Enums\SocialLinkType;
 use App\Enums\UserStatus;
 use App\Rules\CpfRuleDefault;
@@ -282,6 +283,15 @@ class FormHelper
                 'email' => 'E-mail inválido.',
                 'unique' => 'Este e-mail já está em uso.',
             ]);
+    }
+
+    public static function inputSelectDefault(string $make, string $label, array|null|string $options)
+    {
+        return Select::make($make)
+            ->label($label)
+            ->options($options)
+            ->searchable()
+            ->preload();
     }
 
     public static function inputName($make = "name")

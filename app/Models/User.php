@@ -27,26 +27,24 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     public $fillable = [
         'name',
         'gender',
+        'birth',
         'email',
         'phone',
-        'email_verified_at',
-        'password',
-        'rule',
-        'active',
         'photo',
+        'password',
         'cpf',
-        'birth',
-        'rg',
-        'phone',
-        'cellphone',
-        'street',
-        'number',
-        'complement',
-        'neighborhood',
+        'institution',
+        'profession',
+        'type',
         'city',
-        'state',
+        'email_verified_at',
+        'remember_token',
+        'active',
+        'created_at',
+        'updated_at',
+        'deleted_at',
         'last_login_at',
-        'zip_code'
+        'rule',
     ];
 
     /**
@@ -93,6 +91,11 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
     public function courses()
     {
-        return $this->hasMany(Course::class, 'professor_id');
+        return $this->hasMany(Course::class, 'teacher_id');
+    }
+
+    public function coursess()
+    {
+        return $this->hasMany(Course::class, 'student_id');
     }
 }

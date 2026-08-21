@@ -30,7 +30,7 @@ class StudentResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return 'Alunos';
+        return 'Participante';
     }
 
     public static function form(Schema $schema): Schema

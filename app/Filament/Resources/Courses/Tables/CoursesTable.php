@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Courses\Tables;
 use App\Enums\StatusCourse;
 use App\Filament\Resources\Helpers\TableHelper;
 use Filament\Tables\Columns\SelectColumn;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 class CoursesTable

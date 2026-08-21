@@ -15,7 +15,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class TableHelper
 {
@@ -116,6 +117,22 @@ class TableHelper
             ->label('E-mail')
             ->searchable()
             ->alignCenter();
+    }
+
+    public static function columnQtCursos()
+    {
+        return TextColumn::make('courses_count')
+            ->label('Cursos')
+            ->placeholder('Nenhum')
+            ->alignCenter()
+            ->counts('courses')
+            ->badge()
+            ->sortable()
+            ->state(function (User $record) {
+                $count = $record->courses()->count();
+                return empty($count) ? null : $count;
+            })
+            ->color('success');
     }
 
     public static function columnDefault(string $name, string $label, bool $center = false)

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Students\Schemas;
 
+use App\Enums\Municipios;
 use App\Filament\Resources\Helpers\FormHelper;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
@@ -33,7 +34,16 @@ class StudentForm
                             FormHelper::inputCpf(),
                             FormHelper::inputDate('birth', 'Data de Nascimento'),
                             FormHelper::inputPhone(),
+
                         ])->columns(2),
+                    ]),
+                Section::make('Dados Profissionais')
+                    ->schema([
+                        Group::make([
+                            FormHelper::inputDefault('institution', 'Instituição'),
+                            FormHelper::inputDefault('profession', 'Profissão'),
+                            FormHelper::inputSelectDefault('city', 'Cidade', Municipios::class)
+                        ])->columns(3)
                     ]),
                 Section::make('Informações de Acesso')
                     ->schema([

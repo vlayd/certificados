@@ -5,7 +5,7 @@ namespace App\Enums;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum BrazilianState: string implements HasLabel
+enum Municipios: string implements HasLabel
 {
     case RioBranco = '1';
     case Acrelandia = '2';

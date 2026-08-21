@@ -33,4 +33,9 @@ class Course extends Model
     {
         return $this->belongsTo(Teacher::class);
     }
+
+    public function students()
+    {
+        return $this->hasMany(Course::class, 'course_id');
+    }
 }

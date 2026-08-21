@@ -14,6 +14,7 @@ use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Override;
 use UnitEnum;
 
 class CourseResource extends Resource
@@ -27,6 +28,12 @@ class CourseResource extends Resource
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|UnitEnum|null $navigationGroup = 'Gerenciar';
+
+    #[Override]
+    public static function getModelLabel(): string
+    {
+        return 'Curso';
+    }
 
     public static function form(Schema $schema): Schema
     {
