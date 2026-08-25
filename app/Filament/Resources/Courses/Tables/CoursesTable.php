@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Courses\Tables;
 use App\Enums\StatusCourse;
 use App\Filament\Resources\Helpers\TableHelper;
 use Filament\Tables\Columns\SelectColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
 class CoursesTable
@@ -18,8 +19,9 @@ class CoursesTable
                 TableHelper::columnDefault('teacher.name', 'Professor', true),
                 TableHelper::columnDate('start_date', 'Início'),
                 TableHelper::columnDate('last_date', 'Término'),
+                TableHelper::columnQtInscritos(),
                 TableHelper::columnActiveToggle('active', 'Ativo'),
-                SelectColumn::make('status')->options(StatusCourse::class)->alignCenter(),
+                SelectColumn::make('status')->options(StatusCourse::class)->alignCenter()->width(10),
             ])
             ->filters([
                 //

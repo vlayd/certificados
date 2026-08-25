@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Helpers;
 
+use App\Models\Course;
 use App\Models\User;
 use Carbon\Carbon;
 use Filament\Actions\Action;
@@ -15,8 +16,6 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\DB;
 
 class TableHelper
 {
@@ -125,11 +124,24 @@ class TableHelper
             ->label('Cursos')
             ->placeholder('Nenhum')
             ->alignCenter()
-            ->counts('courses')
+            ->badge()
+            ->state(function (User $record) {
+                $count = $record->qtCursosPorInstrutor($record->id);
+                return empty($count) ? null : $count;
+            })
+            ->color('success');
+    }
+
+    public static function columnQtInscritos()
+    {
+        return TextColumn::make('students_count')
+            ->label('Inscritos')
+            ->placeholder('0')
+            ->alignCenter()
             ->badge()
             ->sortable()
-            ->state(function (User $record) {
-                $count = $record->courses()->count();
+            ->state(function (Course $record) {
+                $count = $record->qtInscritosPorCurso($record->id);
                 return empty($count) ? null : $count;
             })
             ->color('success');

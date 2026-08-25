@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 class Course extends Model
 {
@@ -15,6 +16,8 @@ class Course extends Model
     public $fillable = [
         'name',
         'description',
+        'desc_diploma',
+        'conteudo_diploma',
         'photo',
         'start_date',
         'last_date',
@@ -23,7 +26,7 @@ class Course extends Model
         'active',
         'duration',
         'status',
-        'diploma',
+        'diploma_id',
         'created_at',
         'updated_at',
         'deleted_at'
@@ -34,8 +37,18 @@ class Course extends Model
         return $this->belongsTo(Teacher::class);
     }
 
+    public function qtInscritosPorCurso(int $courseId)
+    {
+        return DB::table('course_student')->where('course_id', $courseId)->count();
+    }
+
     public function students()
     {
-        return $this->hasMany(Course::class, 'course_id');
+        return $this->belongsToMany(Student::class);
+    }
+
+    public function diploma()
+    {
+        return $this->belongsTo(Diploma::class);
     }
 }

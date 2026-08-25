@@ -18,6 +18,7 @@ use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Repeater\TableColumn;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\ToggleButtons;
@@ -39,7 +40,7 @@ class FormHelper
             ->extraAttributes([
                 'class' => "mx-auto",
                 'style' => "max-width: $width px; width: 100%;"
-                ])
+            ])
             ->label($label);
     }
 
@@ -343,6 +344,20 @@ class FormHelper
     {
         return Textarea::make('description')
             ->label('Descrição');
+    }
+
+    public static function inputRitchDescription($label = 'Descrição', $make = 'description', $height = 300, $initValue = false)
+    {
+        return RichEditor::make($make)
+            ->extraAttributes([
+                'style' => "min-height: {$height}px"
+            ])
+            ->default($initValue ? '<p style="text-align: center;"><strong>Certificamos que</strong></p><h2 style="text-align: center;"><strong>##nome##</strong></h2><p>participou do Projeto Sanitarista Mirim 2026 ministrado pelo Instituto de Defesa Agropecuária e Florestal - IDAF, contabilizando uma carga horária de 20 horas.</p><p style="text-align: end;">Rio Branco, 6 de julho de 2026</p>' : '')
+            ->resizableImages()
+            ->fileAttachmentsDisk('public')
+            ->fileAttachmentsDirectory('descCourse')
+            ->fileAttachmentsVisibility('public')
+            ->label($label);
     }
 
     public static function inputDefault(string $make, string $label)

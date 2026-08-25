@@ -91,7 +91,12 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
     public function courses()
     {
-        return $this->hasMany(Course::class, 'teacher_id');
+        return $this->belongsToMany(Course::class);
+    }
+
+    public function qtCursosPorInstrutor(int $teacherId)
+    {
+        return DB::table('courses')->where('teacher_id', $teacherId)->count();
     }
 
     public function coursess()
